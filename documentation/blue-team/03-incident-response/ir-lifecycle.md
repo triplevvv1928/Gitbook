@@ -131,8 +131,5 @@ Thực hiện họp rút kinh nghiệm (Post-Mortem) trong vòng **1–2 tuần*
 * **Playbook cộng đồng:** [IncidentResponse.com](https://www.incidentresponse.com/) & [CISA Cybersecurity Incident & Vulnerability Response Playbooks](https://www.cisa.gov/resources-tools/resources/incident-response-playbooks).
 
 ### 2. Liên kết chéo trong GitBook
-* [Playbook: Phishing](pb-phishing.md)
-* [Playbook: Brute-force & Account Compromise](pb-bruteforce.md)
-* [Playbook: Malware / Ransomware](pb-malware.md)
-* [Playbook: Web Attack](pb-web-attack.md)
+* [Incident Response Playbooks (All-in-One)](ir-playbooks.md)
 * [Windows Disk & Artifact Forensics](../04-dfir/windows-artifacts.md)
