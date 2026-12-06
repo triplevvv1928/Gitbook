@@ -3,12 +3,13 @@
 * [Introduction](README.md)
 
 ## 🛡️ Blue Team
-* [Blue Team Overview](blue-team/README.md)
+
+* [🛡️ Blue Team Overview](blue-team/README.md)
   * [01. Fundamentals & Telemetry](blue-team/01-fundamentals/windows-internals.md)
     * [Windows Internals & Auth](blue-team/01-fundamentals/windows-internals.md)
     * [Linux Internals & Logs](blue-team/01-fundamentals/linux-internals.md)
     * [Network & Packet Basics](blue-team/01-fundamentals/network-basics.md)
-    * [MITRE ATT&CK & Frameworks](blue-team/01-fundamentals/frameworks.md)
+    * [MITRE ATT\&CK & Frameworks](blue-team/01-fundamentals/frameworks.md)
   * [02. SOC & Detection Engineering](blue-team/02-soc-detection/log-sources.md)
     * [Log Sources & Event IDs](blue-team/02-soc-detection/log-sources.md)
     * [SIEM Query Cheatsheet](blue-team/02-soc-detection/siem-queries.md)
@@ -36,10 +37,13 @@
     * [Home Lab & Write-ups](blue-team/06-tools-labs/labs-writeups.md)
 
 ## 🔴 Red Team
-* [Red Team Overview](red-team/README.md)
+
+* [🔴 Red Team Overview](red-team/README.md)
 
 ## ⚙️ DevSecOps
-* [DevSecOps Overview](devsecops/README.md)
+
+* [⚙️ DevSecOps Overview](devsecops/README.md)
 
 ## ⚖️ GRC
-* [GRC Overview](grc/README.md)
+
+* [⚖️ GRC Overview](grc/README.md)
