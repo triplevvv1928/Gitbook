@@ -1,5 +1,5 @@
 ---
-description: Hướng dẫn viết và tối ưu luật phát hiện (Detection Rules) chuẩn ngành cho Blue Team: Sigma (Log/SIEM), YARA (File/Memory) và Suricata (Network), kèm quy trình Tuning giảm False Positive.
+description: Hướng dẫn viết và tối ưu luật phát hiện (Detection Rules) chuẩn ngành cho Blue Team Sigma (Log/SIEM), YARA (File/Memory) và Suricata (Network), kèm quy trình Tuning giảm False Positive.
 ---
 
 # Detection Rules (Sigma / YARA)
