@@ -1,5 +1,5 @@
 ---
-description: Cheatsheet truy vấn SIEM thực chiến cho 3 nền tảng phổ biến nhất trong SOC: Splunk (SPL), Elastic/ELK (KQL & EQL) và IBM QRadar (AQL).
+description: Cheatsheet truy vấn SIEM thực chiến cho 3 nền tảng phổ biến nhất trong SOC Splunk (SPL), Elastic/ELK (KQL & EQL) và IBM QRadar (AQL).
 ---
 
 # SIEM Query Cheatsheet (Splunk / ELK / QRadar)
