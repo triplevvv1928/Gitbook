@@ -1,3 +1,2 @@
-# Windows Internals & Auth
+# 01. Fundamentals & Telemetry
 
-> [WIP] Nội dung đang được cập nhật.

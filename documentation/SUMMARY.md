@@ -6,7 +6,7 @@
 
 * [🛡️ Blue Team Overview](blue-team/README.md)
   * [01. Fundamentals & Telemetry](blue-team/01-fundamentals/windows-internals.md)
-    * [Windows Internals & Auth](blue-team/01-fundamentals/windows-internals.md)
+    * [Window Internals & Auth](blue-team/blue-team/windows-internals/window-internals-and-auth.md)
     * [Linux Internals & Logs](blue-team/01-fundamentals/linux-internals.md)
     * [Network & Packet Basics](blue-team/01-fundamentals/network-basics.md)
     * [MITRE ATT\&CK & Frameworks](blue-team/01-fundamentals/frameworks.md)
