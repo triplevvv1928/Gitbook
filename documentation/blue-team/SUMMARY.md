@@ -1,0 +1,39 @@
+# Table of contents
+
+* [Blue Team Overview](blue-team/README.md)
+
+## 01. Fundamentals & Telemetry
+* [Windows Internals & Auth](blue-team/01-fundamentals/windows-internals.md)
+* [Linux Internals & Logs](blue-team/01-fundamentals/linux-internals.md)
+* [Network & Packet Basics](blue-team/01-fundamentals/network-basics.md)
+* [MITRE ATT&CK & Frameworks](blue-team/01-fundamentals/frameworks.md)
+
+## 02. SOC & Detection Engineering
+* [Log Sources & Event IDs](blue-team/02-soc-detection/log-sources.md)
+* [SIEM Query Cheatsheet](blue-team/02-soc-detection/siem-queries.md)
+* [Detection Rules (Sigma / YARA)](blue-team/02-soc-detection/detection-rules.md)
+* [Alert Triage Methodology](blue-team/02-soc-detection/alert-triage.md)
+
+## 03. Incident Response & Playbooks
+* [IR Lifecycle](blue-team/03-incident-response/ir-lifecycle.md)
+* [Playbook: Phishing](blue-team/03-incident-response/pb-phishing.md)
+* [Playbook: Brute-force & Account Compromise](blue-team/03-incident-response/pb-bruteforce.md)
+* [Playbook: Malware / Ransomware](blue-team/03-incident-response/pb-malware.md)
+* [Playbook: Web Attack](blue-team/03-incident-response/pb-web-attack.md)
+
+## 04. DFIR (Digital Forensics)
+* [Windows Disk & Artifact Forensics](blue-team/04-dfir/windows-artifacts.md)
+* [Linux Forensics](blue-team/04-dfir/linux-forensics.md)
+* [Memory Forensics](blue-team/04-dfir/memory-forensics.md)
+* [Network Forensics (PCAP)](blue-team/04-dfir/network-forensics.md)
+* [Timeline Analysis](blue-team/04-dfir/timeline-analysis.md)
+
+## 05. Threat Hunting & CTI
+* [Threat Hunting Hypotheses](blue-team/05-hunting-cti/hunting-hypotheses.md)
+* [CTI & IOC Management](blue-team/05-hunting-cti/cti-ioc.md)
+* [Malware Triage Basics](blue-team/05-hunting-cti/malware-triage.md)
+
+## 06. Tools, Automation & Labs
+* [Blue Team Toolkit](blue-team/06-tools-labs/toolkit.md)
+* [SOAR & Automation](blue-team/06-tools-labs/automation.md)
+* [Home Lab & Write-ups](blue-team/06-tools-labs/labs-writeups.md)
