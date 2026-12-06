@@ -1,5 +1,5 @@
 ---
-description: Tổng hợp các khung chuẩn bảo mật cốt lõi dành cho Blue Team: MITRE ATT&CK, Cyber Kill Chain, Pyramid of Pain, Diamond Model và NIST IR Lifecycle.
+description: Tổng hợp các khung chuẩn bảo mật cốt lõi dành cho Blue Team MITRE ATT&CK, Cyber Kill Chain, Pyramid of Pain, Diamond Model và NIST IR Lifecycle.
 ---
 
 # MITRE ATT&CK & Security Frameworks
