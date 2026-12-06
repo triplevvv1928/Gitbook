@@ -3,10 +3,8 @@
 * [Welcome](README.md)
 
 ## Blue Team
-
-* [Getting started](blue-team/getting-started.md)
-* [Quickstart](blue-team/quickstart.md)
-* [Your first project](blue-team/your-first-project.md)
+* [Blue Team Overview](blue-team/README.md)
+* [Log Sources & Event IDs](blue-team/02-soc-detection/log-sources.md)
 
 ## Core concepts
 
