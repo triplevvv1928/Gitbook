@@ -3,12 +3,13 @@
 * [Introduction](README.md)
 
 ## 🛡️ Blue Team
-* [Blue Team Overview](blue-team/README.md)
+
+* [🛡️ Blue Team Overview](blue-team/README.md)
   * [01. Fundamentals & Telemetry](blue-team/01-fundamentals/README.md)
     * [Windows Internals & Auth](blue-team/01-fundamentals/windows-internals.md)
     * [Linux Internals & Logs](blue-team/01-fundamentals/linux-internals.md)
     * [Network & Packet Basics](blue-team/01-fundamentals/network-basics.md)
-    * [MITRE ATT&CK & Frameworks](blue-team/01-fundamentals/frameworks.md)
+    * [MITRE ATT\&CK & Frameworks](blue-team/01-fundamentals/frameworks.md)
   * [02. SOC & Detection Engineering](blue-team/02-soc-detection/README.md)
     * [Log Sources & Event IDs](blue-team/02-soc-detection/log-sources.md)
     * [SIEM Query Cheatsheet](blue-team/02-soc-detection/siem-queries.md)
@@ -16,10 +17,7 @@
     * [Alert Triage Methodology](blue-team/02-soc-detection/alert-triage.md)
   * [03. Incident Response & Playbooks](blue-team/03-incident-response/README.md)
     * [IR Lifecycle](blue-team/03-incident-response/ir-lifecycle.md)
-    * [Playbook: Phishing](blue-team/03-incident-response/pb-phishing.md)
-    * [Playbook: Brute-force & Account Compromise](blue-team/03-incident-response/pb-bruteforce.md)
-    * [Playbook: Malware / Ransomware](blue-team/03-incident-response/pb-malware.md)
-    * [Playbook: Web Attack](blue-team/03-incident-response/pb-web-attack.md)
+    * [Playbook: Phishing](blue-team/blue-team/03-incident-response/playbook-phishing.md)
   * [04. DFIR (Digital Forensics)](blue-team/04-dfir/README.md)
     * [Windows Disk & Artifact Forensics](blue-team/04-dfir/windows-artifacts.md)
     * [Linux Forensics](blue-team/04-dfir/linux-forensics.md)
@@ -36,10 +34,13 @@
     * [Home Lab & Write-ups](blue-team/06-tools-labs/labs-writeups.md)
 
 ## 🔴 Red Team
-* [Red Team Overview](red-team/README.md)
+
+* [🔴 Red Team Overview](red-team/README.md)
 
 ## ⚙️ DevSecOps
-* [DevSecOps Overview](devsecops/README.md)
+
+* [⚙️ DevSecOps Overview](devsecops/README.md)
 
 ## ⚖️ GRC
-* [GRC Overview](grc/README.md)
+
+* [⚖️ GRC Overview](grc/README.md)
