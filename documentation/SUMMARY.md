@@ -17,7 +17,7 @@
     * [Alert Triage Methodology](blue-team/blue-team/02-soc-detection/alert-triage.md)
   * [03. Incident Response & Playbooks](blue-team/blue-team/03-incident-response/README.md)
     * [IR Lifecycle](blue-team/blue-team/03-incident-response/ir-lifecycle.md)
-    * [Playbook: Phishing](blue-team/blue-team/03-incident-response/playbook-phishing.md)
+    * [Incident Response Playbooks](blue-team/blue-team/03-incident-response/ir-playbooks.md)
   * [04. DFIR (Digital Forensics)](blue-team/blue-team/04-dfir/README.md)
     * [Windows Disk & Artifact Forensics](blue-team/blue-team/04-dfir/windows-artifacts.md)
     * [Linux Forensics](blue-team/blue-team/04-dfir/linux-forensics.md)
