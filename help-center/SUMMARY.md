@@ -2,30 +2,30 @@
 
 * [Help Center](README.md)
 
-## Getting started
+## <i class="fa-leaf">:leaf:</i> Getting started
 
 * [Getting started checklist](getting-started/getting-started-checklist.md)
 * [What's the difference between a workspace and a project?](getting-started/whats-the-difference-between-a-workspace-and-a-project.md)
 * [Setting up a custom domain](getting-started/setting-up-a-custom-domain.md)
 
-## Plans and billing <a href="#plans-billing" id="plans-billing"></a>
+## <i class="fa-money-bill-wave">:money-bill-wave:</i> Plans and billing <a href="#plans-billing" id="plans-billing"></a>
 
 * [How do I change my plan?](plans-billing/how-do-i-change-my-plan.md)
 * [Billing FAQ](plans-billing/billing-faq.md)
 
-## Admin
+## <i class="fa-computer-mouse">:computer-mouse:</i> Admin
 
 * [Inviting team members to your workspace](admin/inviting-team-members-to-your-workspace.md)
 * [SSO configuration guide](admin/sso-configuration-guide.md)
 * [Managing API keys](admin/managing-api-keys.md)
 
-## Integrations
+## <i class="fa-plug">:plug:</i> Integrations
 
 * [Connecting a third-party app](integrations/connecting-a-third-party-app.md)
 * [Why isn't my integration syncing?](integrations/why-isnt-my-integration-syncing.md)
 * [API rate limits and quotas](integrations/api-rate-limits-and-quotas.md)
 
-## Community
+## <i class="fa-heart">:heart:</i> Community
 
 * [Contributing to the platform](community/contributing-to-the-platform.md)
 * [Discord community](https://www.gitbook.com/)
