@@ -1,119 +1,136 @@
 ---
-description: "Kỹ thuật lập bản đồ bề mặt tấn công (Attack Surface Mapping) và OSINT nâng cao: Tech Stack Fingerprinting, Shodan/Censys, Google/GitHub Dorking, Cloud Bucket và Metadata OSINT."
+description: "Quy trình trinh sát kỹ thuật 5 bước chuẩn thực chiến: liệt kê ASN/dải IP, Subdomain Enumeration (Passive & Active), Live Web Probing, Port/Service Scanning và Content/Parameter Fuzzing."
 ---
 
-# Attack Surface Mapping
+# Reconnaissance Methodology
 
-Nếu **Reconnaissance Methodology** giúp tìm ra các máy chủ và dịch vụ đang mở, thì **Attack Surface Mapping** tập trung vào việc bóc tách **công nghệ bên trong**, **tài sản bị bỏ quên** và **thông tin nhạy cảm rò rỉ công khai** trên Internet.
+Quy trình trinh sát kỹ thuật bài bản đi theo hình phễu từ rộng đến hẹp: **Tổ chức / ASN -> Tên miền & Subdomain -> Dịch vụ Web & Cổng mở -> Đường dẫn & Tham số ẩn**.
 
----
-
-## 1. Nhận diện Công nghệ & Kiến trúc (Tech Stack Fingerprinting)
-
-Biết chính xác framework, phiên bản CMS, thư viện frontend hay Reverse Proxy giúp khoanh vùng đúng nhóm lỗ hổng (CVE) hoặc kỹ thuật khai thác phù hợp:
-
-```bash
-# Nhận diện công nghệ web qua CLI bằng whatweb
-whatweb -a 3 [https://app.target.com](https://app.target.com)
-
-# Trích xuất danh sách công nghệ hàng loạt bằng httpx
-httpx -l live_web.txt -td -silent
-```
-
-* **Các điểm cần kiểm tra thủ công trên trình duyệt:**
-  * **HTTP Response Headers:** `Server`, `X-Powered-By`, `X-AspNet-Version`, `Via`, `CF-Ray` (xác định có đứng sau Cloudflare/Akamai/AWS ALB không).
-  * **File cấu hình & điều hướng công khai:** `/robots.txt`, `/sitemap.xml`, `/.well-known/security.txt`, `/crossdomain.xml`, `/swagger-ui.html`, `/api-docs`.
-  * **JavaScript Source Maps (`.js.map`):** Kiểm tra xem ứng dụng frontend (React/Vue/Angular) có để lộ file `.map` giúp khôi phục toàn bộ mã nguồn gốc và danh sách API nội bộ hay không.
-
----
-
-## 2. Khai thác Công cụ Tìm kiếm Hạ tầng (Shodan, Censys & FOFA)
-
-Các công cụ này liên tục quét toàn bộ không gian IPv4/IPv6 toàn cầu, cho phép tìm thấy **IP gốc (Origin IP)** đằng sau WAF/CDN hoặc các dịch vụ quản trị bị lộ trực tiếp ra Internet:
-
-| Mục tiêu tìm kiếm | Cú pháp Shodan | Cú pháp Censys |
-| :--- | :--- | :--- |
-| **Tìm theo Tổ chức / SSL Cert** | `org:"Target Corp"` hoặc `ssl:"target.com"` | `parsed.subject.organization: "Target Corp"` |
-| **Tìm IP gốc qua Favicon Hash** | `http.favicon.hash:<mmh3_hash>` | `services.http.response.favicons.shodan_hash: <hash>` |
-| **Tìm dịch vụ quản trị lộ biên** | `ssl:"target.com" product:"Jenkins"` | `services.software.product: "Jenkins" and labels: "target"` |
-| **Tìm cổng RDP / SMB / DB mở** | `net:203.0.113.0/24 port:3389,445,27017` | `ip: 203.0.113.0/24 and services.port: {3389, 445}` |
-
-### Mẹo tính Favicon Hash để tìm Origin IP sau Cloudflare
-
-```bash
-python3 -c '
-import mmh3, requests, codecs
-r = requests.get("[https://target.com/favicon.ico](https://target.com/favicon.ico)", verify=False)
-favicon = codecs.encode(r.content, "base64")
-print("http.favicon.hash:" + str(mmh3.hash(favicon)))
-'
+```text
+[1. ASN & IP Blocks] -> [2. Subdomain Enum] -> [3. Live Web Probing] -> [4. Port & Service] -> [5. Content & Param Fuzz]
+  (whois, asnmap)        (subfinder, dnsx)       (httpx, gowitness)       (naabu, nmap)         (ffuf, feroxbuster)
 ```
 
 ---
 
-## 3. Google Dorking & GitHub Dorking (Săn Dữ liệu Rò rỉ)
+## Bước 1: Liệt kê Tổ chức, ASN & Dải IP (IP Space Discovery)
 
-### 3.1. Google Dorks thực chiến
-
-| Mục đích | Câu truy vấn (Google Dork) |
-| :--- | :--- |
-| **Tìm file cấu hình & sao lưu nhạy cảm** | `site:target.com ext:env OR ext:log OR ext:sql OR ext:bak OR ext:old OR ext:conf` |
-| **Tìm thư mục mở (Directory Listing)** | `site:target.com intitle:"index of" "parent directory"` |
-| **Tìm cổng đăng nhập & trang quản trị** | `site:target.com inurl:admin OR inurl:login OR inurl:portal OR inurl:dashboard` |
-| **Tìm tài liệu nội bộ bị index nhầm** | `site:target.com filetype:pdf OR filetype:xlsx OR filetype:docx "confidential" OR "internal"` |
-| **Tìm lỗi ứng dụng lộ đường dẫn/SQL** | `site:target.com "Fatal error" OR "SQL syntax" OR "Stack Trace"` |
-
-### 3.2. GitHub Dorking & Quét Secret trong Mã nguồn
-Lập trình viên thường vô tình đẩy API Key, mật khẩu database hoặc token CI/CD lên các kho lưu trữ công khai:
-
-* **Truy vấn tìm kiếm trên GitHub:**
-  * `org:target-org "DB_PASSWORD"` hoặc `org:target-org "AWS_SECRET_ACCESS_KEY"`
-  * `"target.com" filename:.env` hoặc `"target.com" filename:wp-config.php`
-  * `"api.target.com" "Authorization: Bearer"`
-* **Quét tự động toàn bộ lịch sử commit bằng TruffleHog / Gitleaks:**
+Xác định toàn bộ dải địa chỉ IPv4/IPv6 thuộc quyền sở hữu trực tiếp của tổ chức mục tiêu (nếu có hạ tầng tự vận hành):
 
 ```bash
-# Quét tự động các secret còn hiệu lực trong tổ chức GitHub
-trufflehog github --org=target-org --only-verified
+# Tra cứu thông tin đăng ký tên miền và Name Server
+whois target.com
+
+# Tìm ASN và dải CIDR của tổ chức qua ProjectDiscovery asnmap
+asnmap -org "Target Organization" -silent
+asnmap -d target.com -silent
+
+# Tra cứu ngược bản ghi PTR trên dải IP tìm được
+dnsx -ptr -resp-only -l cidr_list.txt
+```
+
+* **Nguồn bổ sung:** Tra cứu trực quan mối quan hệ BGP/ASN và dải IP tại `https://bgp.he.net/`.
+
+---
+
+## Bước 2: Liệt kê Subdomain (Passive & Active Enumeration)
+
+### 2.1. Passive Subdomain Enumeration (Không chạm mục tiêu)
+Tổng hợp subdomain từ Certificate Transparency Logs (`crt.sh`), VirusTotal, SecurityTrails và AlienVault OTX:
+
+```bash
+# Thu thập thụ động bằng subfinder
+subfinder -d target.com -all -recursive -o subs_passive.txt
+
+# Truy vấn trực tiếp Certificate Transparency Log (crt.sh)
+curl -s "[https://crt.sh/?q=%25.target.com&output=json](https://crt.sh/?q=%25.target.com&output=json)" | jq -r '.[].name_value' | sed 's/\*\.//g' | sort -u >> subs_passive.txt
+sort -u subs_passive.txt -o subs_passive.txt
+```
+
+### 2.2. Active DNS Bruteforce & Permutation
+Phát hiện các subdomain nội bộ hoặc môi trường staging/dev không xuất hiện trên chứng chỉ SSL công khai:
+
+```bash
+# Kiểm tra phân giải DNS sống (loại bỏ Wildcard DNS) bằng dnsx
+dnsx -l subs_passive.txt -a -resp -o subs_resolved.txt
+
+# Dò vét subdomain từ wordlist chuẩn (SecLists) bằng puredns
+puredns bruteforce /usr/share/seclists/Discovery/DNS/subdomains-top1million-20000.txt target.com -r resolvers.txt -w subs_brute.txt
+```
+
+### 2.3. Virtual Host (VHost) Discovery
+Nhiều ứng dụng nội bộ (như `admin.internal.target.com` hoặc `dev.target.com`) không có bản ghi DNS công khai nhưng lại chạy chung IP với Web Server chính qua cấu hình Virtual Host:
+
+```bash
+# Dò Virtual Host ẩn qua HTTP Host Header (lọc bỏ kích thước trang mặc định -fs)
+ffuf -u [https://target.com](https://target.com) -H "Host: FUZZ.target.com" \
+  -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt \
+  -fs 1234
 ```
 
 ---
 
-## 4. Liệt kê Tài sản Đám mây (Cloud Storage Enumeration)
+## Bước 3: Kiểm tra Web Sống & Phân loại Bề mặt (Live Web Probing)
 
-Kiểm tra các kho lưu trữ đám mây (AWS S3, Azure Blob Storage, Google Cloud Storage) đặt tên theo thương hiệu mục tiêu nhưng bị cấu hình sai quyền truy cập công khai (`Public Read/List`):
+Lọc ra các dịch vụ HTTP/HTTPS đang hoạt động trên nhiều cổng phổ biến (`80, 443, 8080, 8443, 8000, 8888`) và chụp ảnh màn hình để rà soát nhanh giao diện đăng nhập hoặc trang quản trị:
 
 ```bash
-# Dò tìm tự động S3 Bucket, Azure Blob và GCP Bucket theo từ khóa tổ chức
-python3 cloud_enum.py -k target -k targetcorp -k target-vn
+# Kiểm tra status code, tiêu đề trang, web server và công nghệ backend
+httpx -l subs_resolved.txt -ports 80,443,8080,8443,8000,8888 \
+  -sc -title -server -td -follow-redirects \
+  -o live_web.txt
+
+# Chụp ảnh màn hình hàng loạt để nhận diện nhanh trang login / dashboard
+gowitness scan file -f live_web.txt --threads 10
 ```
 
 ---
 
-## 5. OSINT Nhân sự, Email & Metadata Tài liệu
+## Bước 4: Quét Cổng & Nhận diện Dịch vụ (Port & Service Scanning)
 
-Thông tin thu thập ở bước này phục vụ trực tiếp cho pha **Initial Access** (Phishing hoặc Password Spraying hợp pháp):
-
-1. **Thu thập Email & Quy tắc đặt tên tài khoản:**
+Kết hợp công cụ quét nhanh (`naabu`) để tìm cổng mở trước, sau đó mới dùng `nmap` chạy script nhận diện phiên bản trên đúng các cổng mở nhằm tối ưu thời gian và giảm nhiễu:
 
 ```bash
-theHarvester -d target.com -b crtsh,duckduckgo,bing,yahoo
+# 1. Quét nhanh top 1000 cổng mở (loại trừ CDN như Cloudflare nếu cần)
+naabu -l subs_resolved.txt -top-ports 1000 -exclude-cdn -rate 500 -o open_ports.txt
+
+# 2. Quét chi tiết phiên bản dịch vụ (-sV) và script mặc định (-sC) bằng Nmap
+nmap -sC -sV -O -Pn --open -p 21,22,25,80,443,445,1433,3306,3389,5432,6379,8080,8443 \
+  -iL target_ips.txt -oA nmap_detailed
 ```
 
-*(Xác định định dạng email chuẩn của công ty: ví dụ `firstname.lastname@target.com` hay `lastnamex@target.com`).*
+> **Lưu ý OPSEC:** Trong môi trường kiểm thử cần giữ bí mật (Stealth), ưu tiên dùng `-sS` (SYN Scan), giới hạn tốc độ bằng `--max-rate 100` và chỉ quét các cổng mục tiêu trọng yếu.
 
-2. **Trích xuất Metadata từ tài liệu công khai:**
-   Tải về các file `.pdf`, `.docx`, `.xlsx` công khai trên website mục tiêu và kiểm tra bằng `exiftool` để lấy **tên người dùng nội bộ (Author)**, **phiên bản phần mềm Office/OS** và **đường dẫn thư mục máy trạm**:
+---
+
+## Bước 5: Dò Thư mục, Endpoint & Tham số Ẩn (Content Discovery)
+
+Sau khi xác định được các ứng dụng web mục tiêu, tiến hành rà soát các đường dẫn quản trị, file sao lưu, API endpoint và tham số chưa được công khai:
 
 ```bash
-exiftool *.pdf *.docx | grep -E "Author|Creator|Producer|Modify Date"
+# 1. Dò thư mục và file sao lưu (.bak, .zip, .env, .git) bằng feroxbuster
+feroxbuster -u [https://app.target.com](https://app.target.com) \
+  -w /usr/share/seclists/Discovery/Web-Content/raft-medium-directories.txt \
+  -x php,asp,aspx,jsp,json,bak,zip,txt,env \
+  -t 20 --rate-limit 50 -o ferox_app.txt
+
+# 2. Thu thập endpoint từ lịch sử Wayback/CommonCrawl và file JavaScript
+gau target.com --subs | grep -E "\.(js|json|php|aspx|jsp)$" | sort -u > js_endpoints.txt
+katana -u [https://app.target.com](https://app.target.com) -jc -d 3 -o katana_urls.txt
+
+# 3. Dò tham số GET/POST ẩn trên endpoint nghi ngờ
+arjun -u [https://app.target.com/api/v1/user](https://app.target.com/api/v1/user)
 ```
 
-3. **Kiểm tra dữ liệu rò rỉ cũ (Breach Intelligence):**
-   Đối chiếu danh sách email thu thập được với các cơ sở dữ liệu lộ lọt công khai (như *Have I Been Pwned* hoặc nguồn CTI được cấp phép) để đánh giá nguy cơ nhân viên dùng lại mật khẩu cũ trên VPN/Webmail.
+---
+
+## Góc nhìn Phòng thủ (Blue Team Detection)
+* **Dấu hiệu trên WAF / Web Server Logs:** Hàng nghìn request `404 Not Found` liên tiếp từ một IP trong vài giây kèm chuỗi `User-Agent` đặc trưng (`ffuf`, `feroxbuster`, `httpx`, `Nmap Scripting Engine`).
+* **Dấu hiệu trên Firewall / IDS:** Quét tuần tự nhiều cổng đích (`SYN` packet không hoàn tất bắt tay 3 bước) từ một nguồn ngoài Internet.
+* **Biện pháp giảm thiểu:** Bật Rate Limiting trên WAF/Reverse Proxy, tắt hiển thị phiên bản Server (`ServerTokens Prod`), và ẩn các cổng quản trị sau VPN/Zero Trust.
 
 ---
 
 ## Liên kết chéo trong GitBook
-* Xem quy trình trinh sát kỹ thuật chi tiết từng bước tại: [Reconnaissance Methodology](recon-methodology.md)
-* Xem cách Blue Team quản lý và theo dõi IOC/CTI rò rỉ tại: [CTI & IOC Management](../../blue-team/05-hunting-cti/cti-ioc.md)
+* Xem kỹ thuật OSINT nâng cao, Dorking và Shodan/Censys tại: [Attack Surface Mapping](attack-surface-mapping.md)
+* Xem cách giám sát và phát hiện hoạt động quét biên ngoài trên SIEM tại: [SIEM Query Cheatsheet](../../blue-team/02-soc-detection/siem-queries.md)
