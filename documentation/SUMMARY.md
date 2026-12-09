@@ -38,7 +38,12 @@
     * [Blue Team Toolkit](blue-team/06-tools-labs/toolkit.md)
     * [SOAR & Automation](blue-team/06-tools-labs/automation.md)
     * [Home Lab & Write-ups](blue-team/06-tools-labs/labs-writeups.md)
-* [Red Team](red-team/README.md)
+
+
+
+## ⚔️ RED TEAM
+
+* [Red Team Overview](red-team/README.md)
   * [01. Reconnaissance & OSINT](red-team/01-recon-osint/README.md)
     * [Reconnaissance Methodology](red-team/01-recon-osint/recon-methodology.md)
     * [Attack Surface Mapping](red-team/01-recon-osint/attack-surface-mapping.md)
@@ -59,9 +64,6 @@
   * [06. Tools, Reporting & Labs](red-team/06-tools-reporting/README.md)
     * [Red Team Toolkit](red-team/06-tools-reporting/red-team-toolkit.md)
     * [Reporting & Remediation](red-team/06-tools-reporting/reporting-remediation.md)
-
-## 🔴 Red Team
-
 
 ## ⚙️ DevSecOps
 
