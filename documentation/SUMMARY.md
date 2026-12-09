@@ -38,10 +38,30 @@
     * [Blue Team Toolkit](blue-team/06-tools-labs/toolkit.md)
     * [SOAR & Automation](blue-team/06-tools-labs/automation.md)
     * [Home Lab & Write-ups](blue-team/06-tools-labs/labs-writeups.md)
+* [Red Team](red-team/README.md)
+  * [01. Reconnaissance & OSINT](red-team/01-recon-osint/README.md)
+    * [Reconnaissance Methodology](red-team/01-recon-osint/recon-methodology.md)
+    * [Attack Surface Mapping](red-team/01-recon-osint/attack-surface-mapping.md)
+  * [02. Initial Access & Web Exploitation](red-team/02-initial-access/README.md)
+    * [Web Exploitation (OWASP)](red-team/02-initial-access/web-vulnerabilities.md)
+    * [Phishing & Payload Delivery](red-team/02-initial-access/phishing-social-engineering.md)
+  * [03. Post-Exploitation & Privilege Escalation](red-team/03-post-exploitation/README.md)
+    * [Windows Privilege Escalation](red-team/03-post-exploitation/windows-privesc.md)
+    * [Linux Privilege Escalation](red-team/03-post-exploitation/linux-privesc.md)
+    * [Credential Harvesting](red-team/03-post-exploitation/credential-harvesting.md)
+  * [04. Active Directory & Lateral Movement](red-team/04-ad-lateral-movement/README.md)
+    * [Active Directory Enumeration](red-team/04-ad-lateral-movement/ad-enumeration.md)
+    * [Lateral Movement Techniques](red-team/04-ad-lateral-movement/lateral-movement-techniques.md)
+    * [AD Persistence & Domination](red-team/04-ad-lateral-movement/ad-persistence-domination.md)
+  * [05. C2 & Defense Evasion](red-team/05-c2-evasion/README.md)
+    * [C2 Frameworks & Pivoting](red-team/05-c2-evasion/c2-frameworks-tunneling.md)
+    * [AV / EDR & AMSI Evasion](red-team/05-c2-evasion/av-edr-evasion.md)
+  * [06. Tools, Reporting & Labs](red-team/06-tools-reporting/README.md)
+    * [Red Team Toolkit](red-team/06-tools-reporting/red-team-toolkit.md)
+    * [Reporting & Remediation](red-team/06-tools-reporting/reporting-remediation.md)
 
 ## 🔴 Red Team
 
-* [🔴 Red Team Overview](red-team/red-team.md)
 
 ## ⚙️ DevSecOps
 
