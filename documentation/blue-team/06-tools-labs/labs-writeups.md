@@ -1,119 +1,159 @@
 ---
-description: "Hướng dẫn thiết lập Blue Team Home Lab (SOC, Detection & DFIR), danh sách nền tảng thực hành trực tuyến uy tín và mẫu Write-up chuẩn để lưu trữ quá trình thực chiến."
+description: "Hướng dẫn thiết lập Blue Team Home Lab (SOC, Detection & DFIR), cấu hình Telemetry chi tiết, danh sách nền tảng thực hành trực tuyến, kho Dataset mẫu và Template Write-up chuẩn."
 ---
 
 # Home Lab & Write-ups
 
-Tài liệu hướng dẫn xây dựng môi trường **Home Lab** gọn nhẹ để thực hành SOC, Detection Engineering và DFIR, kèm danh sách nền tảng luyện tập trực tuyến và mẫu **Write-up** chuẩn để lưu trữ kiến thức sau mỗi bài thực hành.
+Tài liệu hướng dẫn xây dựng môi trường **Home Lab** thực chiến cho SOC, Detection Engineering và DFIR, kèm danh sách nền tảng luyện tập, kho dữ liệu mẫu (Datasets) và **Template Write-up chuẩn** để lưu trữ tri thức sau mỗi bài thực hành.
 
 ---
 
-## 1. Kiến trúc Blue Team Home Lab cơ bản
+## 1. Kiến trúc Blue Team Home Lab
 
-Một Home Lab hiệu quả không cần cấu hình quá nặng — chỉ cần mô phỏng đúng luồng: **Giả lập tấn công -> Sinh Log/Artifact -> Thu thập & Phát hiện -> Điều tra DFIR**.
+Một Home Lab hiệu quả mô phỏng trọn vẹn luồng tác chiến thực tế: **Giả lập tấn công -> Sinh Telemetry/Artifact -> Thu thập về SIEM -> Phát hiện & Điều tra DFIR**.
 
 ```text
-[ Host-Only / Internal Network: 192.168.56.0/24 ]
+[ Mạng cô lập Host-Only / Internal: 192.168.56.0/24 ]
         │
-        ├── 1. Windows Victim (Windows 10/11 VM)
-        │      • Cài Sysmon (SwiftOnSecurity / Olaf Hartong config)
-        │      • Bật PowerShell Script Block Logging (4104)
-        │      • Cài Wazuh Agent / Elastic Agent (đẩy log về SIEM)
-        │      • Bộ công cụ: KAPE, Eric Zimmerman Tools, Atomic Red Team
+        ├── 1. Windows Victim / DFIR Lab (Windows 10/11)
+        │      • Telemetry: Sysmon + Audit Policy + PowerShell 4104
+        │      • Agent: Wazuh Agent / Elastic Agent (đẩy log về SIEM)
+        │      • DFIR & Attack Sim: KAPE, Eric Zimmerman Tools, Atomic Red Team
         │
-        ├── 2. SIEM / Management Server (Ubuntu Server VM)
-        │      • Wazuh (All-in-One) hoặc Elastic Stack (ELK)
-        │      • (Tùy chọn) Velociraptor Server, n8n / Shuffle SOAR
+        ├── 2. SIEM & Automation Server (Ubuntu Server 22.04/24.04)
+        │      • SIEM: Wazuh (All-in-One) hoặc Elastic Stack (ELK)
+        │      • NSM / SOAR (Tùy chọn): Zeek, Suricata, Velociraptor, n8n / Shuffle
         │
-        └── 3. Attacker / Analysis VM (Kali Linux hoặc REMnux / SIFT)
-               • Giả lập tấn công (Nmap, Impacket, Sliver/Metasploit)
-               • Phân tích DFIR (Volatility 3, Plaso, Wireshark, Zeek)
+        └── 3. Analysis / Attacker VM (SIFT / REMnux / Kali Linux)
+               • DFIR & Malware: Volatility 3, Plaso, Wireshark, TShark, FLOSS
+               • Red Team Sim: Nmap, Impacket, Sliver / Metasploit
 ```
 
-### Cấu hình tham khảo (Chạy ổn định trên máy 16GB–32GB RAM)
+### Cấu hình tài nguyên khuyến nghị (Cho máy Host 16GB–32GB RAM)
 
-| Máy ảo (VM) | Hệ điều hành | RAM tối thiểu | Ổ cứng | Vai trò |
+| Máy ảo (VM) | Hệ điều hành | RAM tối thiểu | Ổ cứng | Nhiệm vụ chính |
 | :--- | :--- | :---: | :---: | :--- |
-| **Victim / DFIR Lab** | Windows 10 / 11 | 4 GB | 50 GB | Chạy Atomic Red Team, sinh artifact, thực hành KAPE & EZ Tools. |
-| **SIEM Server** | Ubuntu Server 22.04/24.04 | 4–8 GB | 60 GB | Chạy Wazuh / ELK để nhận log, viết query và kiểm thử Sigma Rule. |
-| **Analysis / Attacker** | SIFT / REMnux / Kali | 4 GB | 40 GB | Phân tích RAM/PCAP/Timeline hoặc giả lập tấn công. |
+| **Victim / DFIR Lab** | Windows 10 / 11 | 4 GB | 60 GB | Chạy Atomic Red Team, sinh artifact, thực hành KAPE & EZ Tools. |
+| **SIEM Server** | Ubuntu Server LTS | 6–8 GB | 80 GB | Chạy Wazuh / ELK nhận log, viết query săn tìm và kiểm thử Sigma Rule. |
+| **Analysis / Attacker** | SIFT / REMnux / Kali | 4 GB | 50 GB | Phân tích RAM, PCAP, Timeline và giả lập hành vi tấn công. |
 
 ---
 
-## 2. Checklist dựng nhanh Lab Windows DFIR & Detection (Trong 30 phút)
+## 2. Quy trình dựng nhanh Lab Windows & Kiểm chứng (4 Bước)
 
-1. **Cô lập mạng:** Cấu hình card mạng VM ở chế độ **Host-Only** (hoặc NAT khi tải công cụ, sau đó chuyển về Host-Only trước khi chạy mẫu mã độc/tấn công).
-2. **Bật Telemetry cốt lõi trên Windows Victim:**
-   * Cài **Sysmon** với file cấu hình chuẩn cộng đồng (`sysmon64.exe -accepteula -i sysmonconfig-export.xml`).
-   * Bật **Command Line in Process Creation Events** (Event ID `4688`) và **PowerShell Script Block Logging** (Event ID `4104`) qua Group Policy (`gpedit.msc`).
-3. **Chụp Baseline Snapshot:** Tạo một bản Snapshot sạch ngay sau khi cài xong công cụ để dễ dàng **Revert** sau mỗi bài tập.
-4. **Kiểm chứng nhanh (Smoke Test):**
-   * Chạy 1 bài kiểm thử nhẹ từ **Atomic Red Team** (VD: `T1059.001` PowerShell hoặc `T1053.005` Scheduled Task).
-   * Kiểm tra log nổ trên SIEM hoặc trích xuất `$MFT` / `Prefetch` bằng `MFTECmd` / `PECmd` để xác nhận toàn bộ pipeline hoạt động.
+### Bước 1: Cô lập mạng an toàn
+* Gắn 2 card mạng cho máy ảo: **Adapter 1 (NAT)** chỉ bật tạm thời khi tải công cụ/cập nhật, sau đó tắt đi; **Adapter 2 (Host-Only / Internal Network)** dùng để giao tiếp nội bộ giữa các VM trong lab.
+
+### Bước 2: Bật đầy đủ Telemetry trên Windows Victim
+Mở **PowerShell (Run as Administrator)** và thực hiện:
+
+1. **Cài Sysmon** với cấu hình chuẩn cộng đồng (SwiftOnSecurity hoặc Olaf Hartong):
+
+```powershell
+sysmon64.exe -accepteula -i sysmonconfig-export.xml
+```
+
+2. **Bật ghi log Command Line (Event ID 4688) & PowerShell Script Block (Event ID 4104):**
+
+```powershell
+# Bật Command Line trong Process Creation (4688)
+reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\Audit" /v ProcessCreationIncludeCmdLine_Enabled /t REG_DWORD /d 1 /f
+
+# Bật PowerShell Script Block Logging (4104)
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging" /v EnableScriptBlockLogging /t REG_DWORD /d 1 /f
+```
+
+### Bước 3: Tạo Baseline Snapshot
+* Tắt hoặc tạm dừng máy ảo ngay sau khi cài xong bộ công cụ (**Sysmon, KAPE, Eric Zimmerman Tools, Atomic Red Team**) và tạo một **Snapshot sạch (`Clean_Baseline`)** để khôi phục (Revert) chỉ trong vài giây sau mỗi bài thực hành.
+
+### Bước 4: Smoke Test đường ống Log & Artifact
+* Chạy một kỹ thuật mô phỏng an toàn từ **Atomic Red Team** (ví dụ `T1053.005` — tạo Scheduled Task hoặc `T1059.001` — chạy lệnh PowerShell encoded).
+* Xác nhận log xuất hiện trên SIEM (Sysmon Event ID `1` / Security `4698`) và thử trích xuất Prefetch bằng `PECmd.exe` để đảm bảo toàn bộ lab hoạt động trơn tru.
 
 ---
 
-## 3. Nền tảng thực hành Blue Team & DFIR uy tín
+## 3. Nền tảng thực hành & Kho Dataset DFIR miễn phí
 
-| Nền tảng | Trọng tâm chính | Phù hợp cho |
+### 3.1. Nền tảng Lab tương tác (Hands-on Platforms)
+
+| Nền tảng | Thế mạnh chuyên môn | Mức độ phù hợp |
 | :--- | :--- | :--- |
-| **Hack The Box (Sherlocks & CDSA)** | DFIR, Memory Forensics, Event Logs, PCAP, Incident Response | Luyện tập điều tra thực chiến và thi chứng chỉ Blue Team. |
-| **CyberDefenders** | SOC, DFIR, Threat Hunting, Malware Analysis, Network Forensics | Nhiều bài lab miễn phí chất lượng cao (PCAP, Disk, RAM, SIEM). |
-| **Blue Team Labs Online (BTLO)** | SOC Triage, Splunk/ELK, Phishing, DFIR | Giao diện thân thiện, bài tập bám sát ca trực SOC thực tế. |
-| **LetsDefend** | Mô phỏng SOC Tier 1/2 (SIEM, EDR, Playbook, Case Management) | Thực hành quy trình Alert Triage và xử lý Playbook hàng ngày. |
-| **Malware-Traffic-Analysis.net** | Phân tích PCAP thực tế (Phishing, C2, Ransomware) | Rèn luyện kỹ năng Wireshark, TShark và Zeek. |
+| **Hack The Box (Sherlocks & CDSA)** | DFIR, Memory Forensics, Windows/Linux Event Logs, PCAP, IR | Luyện điều tra chuyên sâu theo kịch bản thực tế & ôn thi chứng chỉ Blue Team. |
+| **CyberDefenders** | SOC Triage, DFIR, Threat Hunting, Malware Analysis, Network Forensics | Nhiều bài lab miễn phí chất lượng cao (PCAP, Disk Image, RAM Dump, SIEM). |
+| **Blue Team Labs Online (BTLO)** | Splunk/ELK, Phishing Analysis, Digital Forensics, Incident Response | Giao diện trực quan, bài tập bám sát quy trình xử lý sự cố hàng ngày. |
+| **LetsDefend** | Mô phỏng môi trường SOC Tier 1/2 (SIEM, EDR, Playbook, Case Management) | Luyện tập quy trình Alert Triage và ra quyết định theo Playbook. |
+
+### 3.2. Kho Dataset & PCAP thực tế (Tải về phân tích Offline)
+* **Malware-Traffic-Analysis.net (Brad Duncan):** Kho bài tập kèm file `.pcap` về Phishing, Exploit Kit, C2 và Ransomware có đáp án chi tiết.
+* **OTRF Security Datasets (Mordor):** Tập hợp dữ liệu log JSON (Sysmon, Windows Security) được ghi lại từ các kịch bản tấn công MITRE ATT&CK thực tế.
+* **DFIR Madness & The DFIR Report:** Các báo cáo phân tích chuỗi tấn công xâm nhập thực tế từ Initial Access đến Ransomware.
 
 ---
 
 ## 4. Mẫu Write-up chuẩn (DFIR / SOC Lab Template)
 
-Lưu lại mỗi bài lab đã giải theo cấu trúc chuẩn dưới đây giúp bạn củng cố tư duy điều tra và dễ dàng tra cứu lại khi đi làm hoặc phỏng vấn:
+Sao chép nguyên khung dưới đây cho mỗi bài lab bạn hoàn thành để lưu thành một trang riêng trong GitBook:
 
-```markdown
+````markdown
 # Write-up: [Tên bài Lab / Challenge]
 
 - **Nền tảng:** [HTB Sherlocks / CyberDefenders / BTLO / Home Lab]
-- **Chủ đề:** [VD: Windows Forensics, Memory Analysis, PCAP, SIEM]
+- **Chủ đề:** [Windows Forensics / Memory Analysis / PCAP / SIEM]
 - **Độ khó:** [Easy / Medium / Hard]
 - **MITRE ATT&CK:** [VD: T1566.001, T1059.001, T1003.001]
 
 ## 1. Bối cảnh sự cố (Scenario)
-> Tóm tắt ngắn gọn tình huống và mục tiêu điều tra của bài lab.
+> Tóm tắt ngắn gọn tình huống ban đầu, hệ thống bị ảnh hưởng và mục tiêu điều tra.
 
 ## 2. Công cụ sử dụng (Tools Used)
 - [VD: Volatility 3, Wireshark, Eric Zimmerman Tools (PECmd, MFTECmd), CyberChef]
 
 ## 3. Quá trình điều tra (Investigation Steps)
-### Bước 1: [Tên bước — VD: Xác định Initial Access]
+
+### Bước 1: Xác định điểm xâm nhập ban đầu (Initial Access)
 - **Hành động / Lệnh đã chạy:**
-  ```bash
-  # Dán lệnh hoặc query SIEM đã dùng
-  ```
-- **Phát hiện:** [Mô tả bằng chứng tìm được, mốc thời gian UTC]
 
-### Bước 2: [Tên bước — VD: Truy vết Persistence & C2]
-- ...
+~~~bash
+# Dán câu lệnh CLI hoặc truy vấn SIEM đã sử dụng tại đây
+~~~
 
-## 4. Dòng thời gian tóm tắt (Attack Timeline)
-| Thời gian (UTC) | Hành vi | Bằng chứng / Artifact |
+- **Bằng chứng phát hiện:** [Ghi rõ tên file, PID, đường dẫn, mốc thời gian UTC]
+
+### Bước 2: Truy vết thực thi, Persistence & C2
+- **Hành động / Lệnh đã chạy:**
+
+~~~bash
+# Dán câu lệnh phân tích tiếp theo
+~~~
+
+- **Bằng chứng phát hiện:** [Ghi rõ Registry Key, Scheduled Task, IP/Domain C2]
+
+## 4. Dòng thời gian tóm tắt (Attack Timeline — UTC)
+
+| Thời gian (UTC) | Hành vi của Attacker | Bằng chứng / Artifact |
 | :--- | :--- | :--- |
-| YYYY-MM-DD HH:MM:SS | [Mô tả] | [Prefetch / Sysmon 1 / PCAP] |
+| `YYYY-MM-DD HH:MM:SS` | [Mô tả hành vi 1] | [Prefetch / Sysmon ID 1 / PCAP] |
+| `YYYY-MM-DD HH:MM:SS` | [Mô tả hành vi 2] | [Amcache / Sysmon ID 3 / Registry] |
 
 ## 5. Danh sách IOCs (Đã Defang)
-- **IP / Domain:** `185[.]x[.]x[.]x`, `evil[.]example[.]com`
+- **Network IOCs:** `185[.]x[.]x[.]x`, `c2[.]example[.]com`
 - **File Hash (SHA256):** `...`
-- **Persistence / Artifact:** `HKCU\...\Run\Updater`
+- **Host Artifacts:** `HKCU\Software\Microsoft\Windows\CurrentVersion\Run\Updater`
 
-## 6. Bài học rút ra (Key Takeaways)
-- Ghi lại 2–3 kỹ thuật mới học được hoặc câu lệnh hay dùng để áp dụng cho thực tế.
-```
+## 6. Bài học rút ra & Khuyến nghị phòng thủ
+- **Kỹ thuật mới học được:** [Tóm tắt 1–2 điểm đắt giá nhất]
+- **Detection / Hardening:** [Đề xuất Sigma Rule hoặc cấu hình ngăn chặn tái diễn]
+````
 
 ---
 
-## 5. Mục lục Write-ups cá nhân (Cập nhật dần)
+## 5. Nhật ký thực hành cá nhân (Lab Tracker)
 
-* `[ ]` **Lab 01:** *(Thêm link bài Write-up đầu tiên của bạn tại đây)*
-* `[ ]` **Lab 02:** *(Thêm link bài Write-up tiếp theo tại đây)*
+| # | Tên bài Lab / Sherlock | Nền tảng | Chủ đề chính | Trạng thái |
+| :---: | :--- | :--- | :--- | :---: |
+| **01** | *(Thêm tên bài Lab 1 của bạn)* | HTB Sherlocks | Windows DFIR | `[ ]` |
+| **02** | *(Thêm tên bài Lab 2 của bạn)* | CyberDefenders | Network / PCAP | `[ ]` |
+| **03** | *(Thêm tên bài Lab 3 của bạn)* | Home Lab | Atomic Red Team + SIEM | `[ ]` |
 
 ---
 
