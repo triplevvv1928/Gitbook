@@ -34,5 +34,5 @@ Switching content between workspaces is not straightforward. If in doubt, start 
 
 * [Inviting team members to your workspace](../admin/inviting-team-members-to-your-workspace.md)
 * [Setting up a custom domain](setting-up-a-custom-domain.md)
-* [Workspaces and projects](https://app.gitbook.com/s/idEaSepZW0RibgdHgMj5/core-concepts/workspaces-and-projects) in the documentation
-* [Permissions](https://app.gitbook.com/s/idEaSepZW0RibgdHgMj5/core-concepts/permissions) in the documentation
+* [Workspaces and projects](https://app.gitbook.com/s/idEaSepZW0RibgdHgMj5/red-team/workspaces-and-projects) in the documentation
+* [Permissions](https://app.gitbook.com/s/idEaSepZW0RibgdHgMj5/red-team/permissions) in the documentation

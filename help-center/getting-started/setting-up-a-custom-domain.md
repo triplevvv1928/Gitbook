@@ -55,4 +55,4 @@ Using an apex domain (e.g. `yourcompany.com` without a subdomain)? You'll need t
 
 ### Related articles
 
-* [Custom domains](https://app.gitbook.com/s/idEaSepZW0RibgdHgMj5/guides/custom-domains) — the full guide in the documentation
+* [Custom domains](https://app.gitbook.com/s/idEaSepZW0RibgdHgMj5/devsecops/custom-domains) — the full guide in the documentation
