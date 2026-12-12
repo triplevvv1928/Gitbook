@@ -1,1 +1,0 @@
-# 01. Fundamentals & Telemetry

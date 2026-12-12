@@ -39,5 +39,5 @@ Kho lưu trữ phương pháp luận, kỹ thuật tấn công mô phỏng (Adve
 
 ## Liên kết đối chiếu Blue Team (Purple Team Synergy)
 
-* Đối chiếu kỹ thuật phát hiện hành vi tấn công tại: [MITRE ATT\&CK & Frameworks](../../blue-team/blue-team/01-fundamentals/frameworks.md)
-* Đối chiếu dấu vết để lại trên Windows/Linux tại: [DFIR (Digital Forensics)](../../blue-team/blue-team/04-dfir/)
+* Đối chiếu kỹ thuật phát hiện hành vi tấn công tại: [MITRE ATT\&CK & Frameworks](../blue-team/01-fundamentals/frameworks.md)
+* Đối chiếu dấu vết để lại trên Windows/Linux tại: [DFIR (Digital Forensics)](../blue-team/04-dfir/)

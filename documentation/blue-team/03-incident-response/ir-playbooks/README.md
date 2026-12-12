@@ -1,8 +1,5 @@
 ---
-description: >-
-  Cẩm nang 7 Playbook Ứng cứu Sự cố (Incident Response Playbooks) thực chiến cho
-  SOC/IR: Phishing, Brute-force & Account Compromise, Malware/C2, Ransomware,
-  Web Attack/Web Shell, Lateral Movement & Cred
+description: "Cẩm nang 7 Playbook Ứng cứu Sự cố (Incident Response Playbooks) thực chiến cho SOC/IR: Phishing, Brute-force & Account Compromise, Malware/C2, Ransomware, Web Attack/Web Shell, Lateral Movement & Credential Dumping, và Data Exfiltration."
 ---
 
 # Incident Response Playbooks (All-in-One)
