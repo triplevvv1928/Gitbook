@@ -1,0 +1,17 @@
+# SOC Analyst / CDSA
+
+- [Incident Handling Process](incident-handling-process.md)
+- [Security Monitoring & SIEM Fundamentals](security-monitoring-siem-fundamentals.md)
+- [Windows Event Logs & Finding Evil](windows-event-logs-finding-evil.md)
+- [Introduction to Threat Hunting & Hunting With Elastic](threat-hunting-elastic.md)
+- [Understanding Log Sources & Investigating with Splunk](log-sources-investigating-splunk.md)
+- [Windows Attacks & Defense](windows-attacks-defense.md)
+- [Intro to Network Traffic Analysis](intro-network-traffic-analysis.md)
+- [Intermediate Network Traffic Analysis](intermediate-network-traffic-analysis.md)
+- [Working with IDS/IPS](working-with-ids-ips.md)
+- [Introduction to Malware Analysis](introduction-malware-analysis.md)
+- [JavaScript Deobfuscation](javascript-deobfuscation.md)
+- [YARA & Sigma for SOC Analysts](yara-sigma-soc-analysts.md)
+- [Introduction to Digital Forensics](introduction-digital-forensics.md)
+- [Detecting Windows Attacks with Splunk](detecting-windows-attacks-splunk.md)
+- [Security Incident Reporting](security-incident-reporting.md)

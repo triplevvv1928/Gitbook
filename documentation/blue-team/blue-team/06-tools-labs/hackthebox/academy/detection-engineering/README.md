@@ -1,0 +1,15 @@
+# Detection Engineering
+
+- [Detection & OpSec Cyber Range](detection-opsec-cyber-range.md)
+- [Introduction to Detection Engineering](introduction-detection-engineering.md)
+- [Introduction to Dynamic Analysis with WinDbg](dynamic-analysis-windbg.md)
+- [Process Injection Attacks and Detection](process-injection-attacks-detection.md)
+- [Linux Process Injections & Detections](linux-process-injections-detections.md)
+- [Windows Low Level Detectability](windows-low-level-detectability.md)
+- [Detecting Access Token Manipulation Attacks](access-token-manipulation.md)
+- [Windows API Monitoring and Hooking](windows-api-monitoring-hooking.md)
+- [Privilege Escalation Tradecraft Analysis](privilege-escalation-tradecraft.md)
+- [Persistence Tradecraft Analysis](persistence-tradecraft.md)
+- [WMI Tradecraft Analysis](wmi-tradecraft.md)
+- [Credential Access Tradecraft Analysis](credential-access-tradecraft.md)
+- [Windows Kernel Telemetry & Detection Techniques](windows-kernel-telemetry.md)
