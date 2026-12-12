@@ -105,7 +105,7 @@ For Python, make sure `requests` is available in your environment.
 
 With your first request done, use the guides for deeper setup and the API reference for endpoints and parameters.
 
-<a href="https://app.gitbook.com/s/idEaSepZW0RibgdHgMj5/blue-team/getting-started" class="button primary" data-icon="rocket-launch">Get started</a> <a href="https://app.gitbook.com/o/QvebBvZ0GN54CCAb5qYb/s/45ibOLnoV0zJFQm44Mhg/" class="button secondary" data-icon="terminal">API reference</a>
+<a href="/broken/spaces/idEaSepZW0RibgdHgMj5/pages/c1c2bf7d7c5c4cdb53233f70a53b30ff0cc71460" class="button primary" data-icon="rocket-launch">Get started</a> <a href="https://app.gitbook.com/o/QvebBvZ0GN54CCAb5qYb/s/45ibOLnoV0zJFQm44Mhg/" class="button secondary" data-icon="terminal">API reference</a>
 {% endcolumn %}
 
 {% column width="50%" %}
@@ -247,7 +247,7 @@ If the request succeeds, you should get a response like this:
 
 Read guides, watch tutorials, and learn more about working with the developer platform and integrating it with your own stack.
 
-<a href="https://app.gitbook.com/s/idEaSepZW0RibgdHgMj5/guides/guides" class="button primary" data-icon="book-open">Guides</a> <a href="https://app.gitbook.com/o/QvebBvZ0GN54CCAb5qYb/s/idEaSepZW0RibgdHgMj5/" class="button secondary" data-icon="book">Documentation</a>
+<a href="/broken/spaces/idEaSepZW0RibgdHgMj5/pages/73b7faa18afc90c9ae3c6c1ae24f9ed214289c08" class="button primary" data-icon="book-open">Guides</a> <a href="https://app.gitbook.com/o/QvebBvZ0GN54CCAb5qYb/s/idEaSepZW0RibgdHgMj5/" class="button secondary" data-icon="book">Documentation</a>
 {% endcolumn %}
 {% endcolumns %}
 
