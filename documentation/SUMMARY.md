@@ -67,7 +67,20 @@
 
 ## ⚙️ DevSecOps
 
-* [⚙️ DevSecOps Overview](devsecops/devsecops.md)
+- [DevSecOps Overview](devsecops/README.md)
+  - [01. Secure SDLC & CI/CD Security](devsecops/01-secure-sdlc-cicd/README.md)
+    - [Git & CI/CD Pipeline Hardening](devsecops/01-secure-sdlc-cicd/git-secrets-hardening.md)
+  - [02. Application Security Testing](devsecops/02-appsec-testing/README.md)
+    - [SAST, SCA & SBOM](devsecops/02-appsec-testing/sast-sca-sbom.md)
+    - [DAST & API Security](devsecops/02-appsec-testing/dast-api-security.md)
+  - [03. Container & Kubernetes Security](devsecops/03-container-kubernetes/README.md)
+    - [Container Image Hardening](devsecops/03-container-kubernetes/container-hardening.md)
+    - [Kubernetes Security & Runtime](devsecops/03-container-kubernetes/kubernetes-security.md)
+  - [04. IaC & Cloud Security](devsecops/04-iac-cloud-security/README.md)
+    - [IaC Scanning & Policy-as-Code](devsecops/04-iac-cloud-security/iac-scanning-policy.md)
+    - [Cloud Posture & Secrets Management](devsecops/04-iac-cloud-security/cloud-posture-secrets.md)
+  - [05. DevSecOps Pipeline & Toolkit](devsecops/05-devsecops-labs-tools/README.md)
+    - [End-to-End CI/CD Pipeline Template](devsecops/05-devsecops-labs-tools/cicd-pipeline-template.md)
 
 ## ⚖️ GRC
 
