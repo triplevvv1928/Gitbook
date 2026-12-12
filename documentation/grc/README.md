@@ -38,5 +38,5 @@ description: "Tổng quan Quản trị, Rủi ro và Tuân thủ An toàn thông
 [GRC: Audit & Risk Register] <──(Báo cáo lỗ hổng & sự cố)── [Blue Team (SOC/DFIR) & Red Team]
 ```
 
-* **Liên kết với Blue Team:** Các chỉ số vận hành SOC (MTTD, MTTR, tỷ lệ bao phủ log) và quy trình ứng cứu sự cố ([IR Lifecycle](../blue-team/03-incident-response/ir-lifecycle.md)) là bằng chứng trực tiếp cho kiểm soát vận hành trong ISO 27001 và yêu cầu báo cáo sự cố theo luật định.
+* **Liên kết với Blue Team:** Các chỉ số vận hành SOC (MTTD, MTTR, tỷ lệ bao phủ log) và quy trình ứng cứu sự cố ([IR Lifecycle](../blue-team/blue-team/03-incident-response/ir-lifecycle.md)) là bằng chứng trực tiếp cho kiểm soát vận hành trong ISO 27001 và yêu cầu báo cáo sự cố theo luật định.
 * **Liên kết với Red Team:** Kết quả diễn tập Red Team và điểm CVSS ([Reporting & Remediation](../red-team/06-tools-reporting/reporting-remediation.md)) là dữ liệu đầu vào thực tế để cập nhật sổ đăng ký rủi ro (**Risk Register**).
