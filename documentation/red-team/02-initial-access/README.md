@@ -37,5 +37,5 @@ description: "Tổng quan giai đoạn Xâm nhập Ban đầu (Initial Access - 
 ---
 
 ## Liên kết đối chiếu Blue Team
-* Xem Playbook xử lý tấn công Web & Web Shell tại: [05. Web Attack & Web Shell](../../blue-team/03-incident-response/playbooks/05-web-attack.md)
-* Xem Playbook xử lý sự cố Phishing tại: [01. Phishing & Malicious Email](../../blue-team/03-incident-response/playbooks/01-phishing.md)
+* Xem Playbook xử lý tấn công Web & Web Shell tại: [05. Web Attack & Web Shell](../../blue-team/03-incident-response/ir-playbooks/05-web-attack.md)
+* Xem Playbook xử lý sự cố Phishing tại: [01. Phishing & Malicious Email](../../blue-team/03-incident-response/ir-playbooks/01-phishing.md)

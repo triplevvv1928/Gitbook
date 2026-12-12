@@ -145,8 +145,8 @@ _Lưu ý: Thời gian phản hồi (SLA) dưới đây là mức tham khảo ph�
 
 ### 2. Liên kết chéo trong GitBook
 
-* [Playbook: Phishing](../../03-incident-response/pb-phishing.md)
-* [Playbook: Brute-force & Account Compromise](../../03-incident-response/pb-bruteforce.md)
-* [Playbook: Malware / Ransomware](../../03-incident-response/pb-malware.md)
-* [Playbook: Web Attack](../../03-incident-response/pb-web-attack.md)
+* [Playbook: Phishing](ir-playbooks/01-phishing.md)
+* [Playbook: Brute-force & Account Compromise](ir-playbooks/02-bruteforce.md)
+* [Playbook: Malware / Ransomware](ir-playbooks/03-malware-c2.md)
+* [Playbook: Web Attack](ir-playbooks/05-web-attack.md)
 * [Windows Disk & Artifact Forensics](../04-dfir/windows-artifacts.md)

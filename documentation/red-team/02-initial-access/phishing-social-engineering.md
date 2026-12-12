@@ -73,5 +73,5 @@ Các cổng bảo mật email hiện đại thường tự động truy cập v�
 ---
 
 ## Liên kết đối chiếu Blue Team
-* Xem quy trình điều tra và ứng cứu sự cố Phishing chi tiết tại: [01. Phishing & Malicious Email](../../blue-team/03-incident-response/playbooks/01-phishing.md)
+* Xem quy trình điều tra và ứng cứu sự cố Phishing chi tiết tại: [01. Phishing & Malicious Email](../../blue-team/03-incident-response/ir-playbooks/01-phishing.md)
 * Xem phương pháp săn tìm tiến trình bất thường sau khi mở payload tại: [Windows Disk & Artifact Forensics](../../blue-team/04-dfir/windows-artifacts.md)
