@@ -84,4 +84,16 @@
 
 ## ⚖️ GRC
 
-* [⚖️ GRC Overview](grc/grc.md)
+- [GRC Overview](grc/README.md)
+  - [01. Security Governance & Frameworks](grc/01-governance-frameworks/README.md)
+    - [ISO/IEC 27001:2022 & NIST CSF 2.0](grc/01-governance-frameworks/iso27001-nist-csf.md)
+    - [Security Policies & Awareness](grc/01-governance-frameworks/policies-security-culture.md)
+  - [02. Cyber Risk Management](grc/02-risk-management/README.md)
+    - [Risk Assessment & Treatment](grc/02-risk-management/risk-assessment-methodology.md)
+    - [Third-Party & Supply Chain Risk](grc/02-risk-management/third-party-supply-chain-risk.md)
+  - [03. Regulatory Compliance & Audit](grc/03-compliance-audit/README.md)
+    - [Standards & Legal Compliance](grc/03-compliance-audit/compliance-standards-laws.md)
+    - [Audit Readiness & Evidence Collection](grc/03-compliance-audit/audit-evidence-readiness.md)
+  - [04. BCM & GRC Templates](grc/04-bcm-grc-templates/README.md)
+    - [BCP, DRP & BIA](grc/04-bcm-grc-templates/bcp-drp-bia.md)
+    - [Risk Register & Policy Templates](grc/04-bcm-grc-templates/grc-templates-matrix.md)
