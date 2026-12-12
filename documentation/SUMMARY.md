@@ -25,6 +25,7 @@
       * [05. Web Attack & Web Shell](blue-team/blue-team/03-incident-response/ir-playbooks/05-web-attack.md)
       * [06. Lateral Movement & Credential Dumping](blue-team/blue-team/03-incident-response/ir-playbooks/06-lateral-movement.md)
       * [07. Data Exfiltration & Insider Threat](blue-team/blue-team/03-incident-response/ir-playbooks/07-data-exfiltration.md)
+    * [Incident Response Playbooks (All-in-One)](blue-team/blue-team/03-incident-response/ir-playbooks-1.md)
   * [04. DFIR (Digital Forensics)](blue-team/blue-team/04-dfir/README.md)
     * [Windows Disk & Artifact Forensics](blue-team/blue-team/04-dfir/windows-artifacts.md)
     * [Linux Forensics](blue-team/blue-team/04-dfir/linux-forensics.md)
