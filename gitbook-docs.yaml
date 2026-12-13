@@ -8,6 +8,7 @@ site:
       path: documentation
       description: ""
       icon: book-blank
+      default: true
       children:
         - type: space
           key: space-2
@@ -21,7 +22,6 @@ site:
       title: Changelog
       path: changelog
       icon: clock-rotate-left
-      default: true
       children:
         - type: space
           key: space-4
